@@ -1,0 +1,9 @@
+torch
+numpy
+Pillow
+onnx
+onnxruntime
+onnxconverter-common
+scikit-image
+lpips
+torchvision
