@@ -9,7 +9,7 @@ This is a research project, not a medical device. **Don't use it for diagnosis.*
 ## What it does
 
 - Upscales PNG, JPEG, WebP and uncompressed DICOM images, one or many at a time
-- Offers two networks: one trained on X-rays, and the general Real-ESRGAN network for comparison
+- Offers two networks: one fine-tuned on X-rays, and the general Real-ESRGAN network for comparison
 - Compares before and after with a slider or side by side, with zoom, brightness, contrast and invert
 - Maps what the network changed, and plots brightness along any row
 - Has a lab where you add blur, noise and compression to an X-ray, then watch the network repair it
@@ -42,7 +42,7 @@ The X-ray network helps most on poor copies, where it roughly halves the visual 
 
 ## How it works
 
-The network is an RRDBNet with 23 blocks and 16.7 million parameters, the [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) design trained on X-rays. It was converted from PyTorch to half-precision ONNX, which cut the file from 128 MB to 34 MB.
+The network is an RRDBNet with 23 blocks and 16.7 million parameters, the [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) design fine-tuned on X-rays. It was converted from PyTorch to half-precision ONNX, which cut the file from 128 MB to 34 MB.
 
 In the browser, a web worker runs it with ONNX Runtime on the graphics chip through WebGPU, or on the processor when WebGPU isn't available. Images are split into overlapping 160-pixel tiles, and the overlaps are discarded so the joins don't show. A 266 × 478 image takes about 5 seconds on an Apple M4.
 
@@ -73,6 +73,6 @@ python make_figures.py net_g_latest.pth RealESRGAN_x4plus.pth path/to/xrays ../p
 
 ## Credits
 
-Made by Dhruv Mistry. The network was trained as a team research project at KJ Somaiya Institute of Technology, Mumbai.
+Made by Dhruv Mistry. The network was fine-tuned as a team research project at KJ Somaiya Institute of Technology, Mumbai.
 
 The general network is Real-ESRGAN by Xintao Wang and others, under the BSD 3-Clause licence. The example X-rays are by Mikael Häggström, M.D., released into the public domain (CC0) on Wikimedia Commons.

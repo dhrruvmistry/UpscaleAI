@@ -68,7 +68,7 @@ export function App() {
           <div className="intro">
             <h2>How it works</h2>
             <p>
-              The network uses the <a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a> design and was trained on X-rays. It learned by
+              The network uses the <a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a> design and was fine-tuned on X-rays. It learned by
               recovering high-resolution X-rays from copies that were blurred, shrunk, made noisy and compressed, while a second network tried to
               tell its output from real films.
             </p>
